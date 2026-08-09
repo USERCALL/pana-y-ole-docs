@@ -15,6 +15,8 @@ interface Product {
   id: string; // Autogenerado o slug manual (ej. 'emp-carne')
   name: string;
   description?: string;
+  imageUrl: string; // URL de la imagen del producto
+  allergens: string[]; // Lista de alérgenos (ej. ["Gluten", "Lácteos", "Frutos secos"])
   price: number; // Precio base en Euros (ej. 3.50)
   categoryId: string; // Referencia a la colección 'categories'
   displayOrder: number; // Para ordenar dentro de su categoría
