@@ -16,8 +16,8 @@ Plataforma de e-commerce y gestión operativa orientada a una cafetería de fusi
 1. Cliente entra a la PWA y arma su pedido.
 2. Se registra o hace Guest Checkout.
 3. Paga usando Stripe o elige Efectivo.
-4. El Backend actualiza Firestore a estado `PAID` (o `PENDING` para efectivo/bizum).
-5. La pantalla de la cocina (KDS) emite un sonido y muestra la comanda al instante mediante tiempo real.
+4. El Backend verifica el pago y actualiza Firestore al estado de pago `PAID` (o `PENDING` para efectivo/bizum). El estado operativo pasa a `CONFIRMED` (o `SCHEDULED` si es para fecha futura).
+5. Si es `CONFIRMED`, la pantalla de la cocina (KDS) emite un sonido y muestra la comanda al instante mediante tiempo real. Si es `SCHEDULED`, el sistema espera a la fecha límite para enviarlo al KDS.
 6. Cocina avanza el estado a `IN_PREPARATION` y posteriormente a `READY`.
 7. Si es Delivery, se asigna al Repartidor, cambia a `ON_THE_WAY` y finalmente `DELIVERED`.
 

@@ -23,6 +23,7 @@ interface Product {
   inVitrineQty: number; // Stock principal (listo para servir). Int >= 0
   onDemandQty: number; // Stock secundario (congelado/crudo). Int >= 0
   minOnDemandQty: number; // Lote mínimo obligatorio si inVitrineQty = 0. Int >= 1
+  lowStockThreshold: number; // Umbral para disparar alerta a Cocina/Admin
   
   // Reglas Logísticas
   requiresAdvanceNotice: boolean; // true para tartas, cumpleaños, etc.
@@ -66,6 +67,7 @@ interface ModifierOption {
   "inVitrineQty": 5,
   "onDemandQty": 12,
   "minOnDemandQty": 4,
+  "lowStockThreshold": 10,
   "requiresAdvanceNotice": false,
   "modifiers": [
     {
@@ -104,7 +106,7 @@ interface Order {
   scheduledAt?: Timestamp; // Fecha futura si el pedido fue programado. Null si es ASAP.
   
   // Estado Operativo (Ciclo de Vida)
-  status: 'PENDING' | 'CONFIRMED' | 'IN_PREPARATION' | 'READY' | 'ON_THE_WAY' | 'DELIVERED' | 'CANCELLED';
+  status: 'PENDING' | 'CONFIRMED' | 'SCHEDULED' | 'IN_PREPARATION' | 'READY' | 'ON_THE_WAY' | 'DELIVERED' | 'CANCELLED';
   
   // Tiempos y Logística
   etaMinutes: number; // Tiempo estimado total (Base + Penalización + Viaje)

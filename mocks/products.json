@@ -9,6 +9,7 @@
     "inVitrineQty": 5,
     "onDemandQty": 12,
     "minOnDemandQty": 4,
+    "lowStockThreshold": 10,
     "requiresAdvanceNotice": false,
     "modifiers": [
       {
@@ -37,6 +38,7 @@
     "inVitrineQty": 0,
     "onDemandQty": 20,
     "minOnDemandQty": 1,
+    "lowStockThreshold": 5,
     "requiresAdvanceNotice": false,
     "modifiers": [
       {
@@ -76,6 +78,7 @@
     "inVitrineQty": 0,
     "onDemandQty": 5,
     "minOnDemandQty": 1,
+    "lowStockThreshold": 2,
     "requiresAdvanceNotice": true,
     "minAdvanceHours": 48,
     "modifiers": [

@@ -22,7 +22,7 @@ Usados desde la Tablet del Kitchen Display System (KDS).
 - `GET /orders/active`
   - Obtiene el listado de tickets pagados ordenados por prioridad de tiempo. (Alternativa: Suscripción en tiempo real a Firestore).
 - `PATCH /orders/:id/status`
-  - Transiciona los pedidos de `PAID` -> `IN_PREPARATION` -> `READY`.
+  - Transiciona los pedidos de `CONFIRMED` -> `IN_PREPARATION` -> `READY`. (Los pedidos `SCHEDULED` pasan a `CONFIRMED` automáticamente por un Cronjob/Scheduler interno).
 - `PATCH /catalog/:id/stock`
   - Actualización rápida de inventario (Ej. pasar productos a ON_DEMAND o agotar `inVitrineQty` desde la KDS).
 

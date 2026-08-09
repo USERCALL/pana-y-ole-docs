@@ -16,7 +16,8 @@ Cuando un cliente agrega un producto al carrito, el sistema consume el inventari
 - **Fase 1: Consumo de Vitrina (Prioridad Absoluta).** El sistema siempre venderá primero lo que está en `inVitrineQty`. Si el cliente pide 3 empanadas y hay 3 en vitrina, se venden sin penalización de tiempo.
 - **Fase 2: Vaciado y Transición a Bajo Demanda.** Si el cliente pide 5 empanadas pero solo hay 2 en vitrina (`inVitrineQty` = 2), el sistema vende obligatoriamente las 2 de la vitrina dejándola a cero, y busca las 3 restantes en el inventario de crudos/congelados (`onDemandQty`).
 - **Fase 3: Regla del Lote Mínimo (minOnDemandQty).** Para la parte del pedido que se toma del `onDemandQty` (en el ejemplo anterior, las 3 empanadas que hay que freír desde cero), el cliente debe cumplir con un lote mínimo de elaboración. Si el `minOnDemandQty` es 3, el pedido procede. Si el cliente solo quería 1 empanada extra pero el mínimo para encender la freidora es 3, el sistema le informará que debe pedir al menos 3 de ese sabor para justificar la preparación, o conformarse con las 2 de la vitrina.
-- **Fase 4: Agotamiento Total (OUT_OF_STOCK).** Si el cliente intenta pedir más unidades que la suma de `inVitrineQty` + `onDemandQty` (ej. quiere 20, y la suma de vitrina y congelador es 15), el sistema bloquea la venta del excedente. Cuando ambos contadores llegan a 0, el producto desaparece automáticamente de la PWA.
+- **Fase 4: Agotamiento Total (OUT_OF_STOCK).** Si el cliente intenta pedir más unidades que la suma de `inVitrineQty` + `onDemandQty` (ej. quiere 20, y la suma de vitrina y congelador es 15), el sistema bloquea la venta del excedente. Cuando ambos contadores llegan a 0, el producto desaparece automáticamente de la PWA hasta que la Cocina o Admin lo reabastezca.
+- **Fase 5: Aislamiento de Pedidos Programados (Bajo Encargo).** Si un producto exige anticipación obligatoria (`requiresAdvanceNotice: true`, como una tarta para dentro de 3 días), se asume que la cocina comprará los ingredientes frescos para esa fecha. Por lo tanto, **los pedidos programados no descuentan el stock físico actual (`onDemandQty`) del día a día**. Esto evita el falso negativo de que el sistema diga "Agotado" hoy por culpa de un pedido que es para la semana que viene. (En futuras fases se puede añadir un límite de "Capacidad de Producción Diaria" para estos encargos).
 
 ### 1.2 Impacto en el Tiempo Estimado de Entrega (ETA)
 
@@ -24,6 +25,15 @@ El uso del inventario `onDemandQty` afecta dinámicamente la promesa de entrega 
 
 - Si el pedido se cubre 100% con `inVitrineQty`: Tiempo Mínimo Base (Ej. 15 min) + Viaje.
 - Si cualquier producto del carrito requiere usar `onDemandQty`: Tiempo Mínimo Base (15 min) + Penalización de Cocina (Ej. +10 min) + Viaje.
+
+### 1.3 Alertas de Stock Bajo (Reabastecimiento)
+
+Para evitar la interrupción de las ventas, el sistema monitoriza activamente la disminución del inventario:
+
+- **Notificación Automática:** Cuando la suma del stock disponible (`inVitrineQty` + `onDemandQty`) de un producto cae por debajo de un umbral mínimo configurable (`lowStockThreshold`), el backend dispara una alerta automática.
+- **Destinatarios:** La alerta se envía en tiempo real (vía Push y/o aviso visual en los paneles) a:
+  - **Administrador (Admin):** Para que gestione la compra de insumos a proveedores si es necesario.
+  - **Cocina (Kitchen / KDS):** Para que procedan a preparar una nueva tanda (ej. hornear más croissants o freír más empanadas) y reponer la vitrina antes de que se agote.
 
 ## 2. Ciclo de Vida del Pedido (Estados Operativos)
 
@@ -34,7 +44,8 @@ Cada pedido transitará por un flujo estricto. Cada cambio de estado disparará 
 
 1. **PENDING (Pendiente):** El pedido fue creado. Aún no ha entrado en la cola de cocina porque requiere una validación inicial (ej. un pago por Bizum esperando que el Admin confirme la recepción).
 2. **CONFIRMED (Confirmado):** El pedido es válido y entra a la cola de la cocina. Si el cliente paga con Tarjeta (Stripe) o elige "Pago en Efectivo a la entrega", el sistema pasa automáticamente a este estado.
-3. **IN_PREPARATION (En Preparación):** El personal de cocina acepta el ticket y comienza a elaborarlo (aquí cuenta el tiempo de ETA).
+3. **SCHEDULED (Programado):** Si el pedido es para una fecha/hora futura, tras confirmarse su pago (Stripe/Bizum) pasa a este estado de "espera" en lugar de entrar a la cola de cocina. Pasará automáticamente a `IN_PREPARATION` cuando llegue el momento oportuno.
+4. **IN_PREPARATION (En Preparación):** El personal de cocina acepta el ticket y comienza a elaborarlo (aquí cuenta el tiempo de ETA).
 4. **READY (Listo):** La cocina finaliza la preparación. El pedido espera en mostrador a que llegue el cliente (Pickup) o se le asigne a un repartidor (Delivery).
 5. **ON_THE_WAY (En Camino):** El repartidor toma el pedido y sale hacia el domicilio.
 6. **DELIVERED (Entregado):** El pedido ha llegado a las manos del cliente. Flujo operativo cerrado.
@@ -56,7 +67,7 @@ El ciclo financiero es independiente para permitir flexibilidad:
 ## 4. Resoluciones Operativas y Logística
 
 - **Autenticación Multi-canal:** Se soporta acceso como Invitado (Guest), Google Auth y Teléfono (OTP vía SMS).
-- **Planificación de Pedidos:** En el MVP (Fase 1), el sistema soporta tanto pedidos "Al Momento" (ASAP) como **Pedidos Programados**. Ciertos productos del catálogo (como tartas completas o servicios de cumpleaños) exigen obligatoriamente una anticipación mínima configurada en horas o días, lo cual bloquea la opción ASAP y fuerza al cliente a seleccionar una fecha/hora futura válida en el checkout.
+- **Planificación de Pedidos:** En el MVP (Fase 1), el sistema soporta tanto pedidos "Al Momento" (ASAP) como **Pedidos Programados**. Ciertos productos (como tartas) exigen anticipación obligatoria, bloqueando la opción ASAP. **Importante:** Todos los pedidos programados deben ser pagados obligatoriamente por adelantado (Stripe o Bizum validado). No se permite la opción de "Pago en Efectivo a la entrega" para pedidos programados.
 - **Flujo de Pagos y Reembolsos:**
   - *Pasarela Automática (Stripe):* Tarjetas y Apple/Google Pay avanzan el estado operativo a `CONFIRMED` y el de pago a `PAID` automáticamente mediante Webhooks.
   - *Efectivo a la Entrega:* El estado operativo avanza directamente a `CONFIRMED` (el pedido se prepara), pero el estado de pago se mantiene en `PENDING` hasta que el repartidor o el personal de caja lo cobren en mano y marquen como `PAID` en su panel.
