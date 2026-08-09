@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cat-bolleria",
+    "name": "Bollería Dulce y Salada",
+    "icon": "🥐",
+    "displayOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "cat-confiteria",
+    "name": "Confitería",
+    "icon": "🍬",
+    "displayOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "cat-desayunos",
+    "name": "Desayunos",
+    "icon": "🍳",
+    "displayOrder": 3,
+    "isActive": true
+  },
+  {
+    "id": "cat-bebidas",
+    "name": "Bebidas",
+    "icon": "☕",
+    "displayOrder": 4,
+    "isActive": true
+  },
+  {
+    "id": "cat-cumpleanos",
+    "name": "Servicios de Cumpleaños",
+    "icon": "🎂",
+    "displayOrder": 5,
+    "isActive": true
+  }
+]

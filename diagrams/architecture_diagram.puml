@@ -1,0 +1,44 @@
+@startuml
+node "Cliente / Repartidor (Móvil)" {
+  [PWA Frontend (Angular)] as PWA
+}
+
+node "Cocina / Admin (Tablet/Desktop)" {
+  [KDS / Dashboard (Angular)] as KDS
+}
+
+cloud "Google Cloud Platform" {
+  node "Cloud Run" {
+    [API Backend (NestJS + Fastify)] as API
+  }
+  
+  database "Firestore" as DB {
+    [Products Collection]
+    [Orders Collection]
+    [Users Collection]
+  }
+  
+  [Firebase Auth] as Auth
+  [Firebase Hosting] as Hosting
+}
+
+cloud "Servicios de Terceros" {
+  [Stripe] as StripeAPI
+  [Google Maps API] as MapsAPI
+}
+
+PWA --> Hosting : Descarga de estáticos
+KDS --> Hosting : Descarga de estáticos
+
+PWA --> Auth : Autenticación (JWT / OTP)
+KDS --> Auth : Autenticación (JWT)
+
+PWA --> API : REST API (Creación, ETA)
+KDS --> API : REST API / SSE
+
+API --> DB : CRUD y Control Concurrencia
+API --> StripeAPI : Generación PaymentIntents
+API --> MapsAPI : Distancia y Cálculo ETA
+
+PWA ..> StripeAPI : Confirmación directa de pago
+@enduml

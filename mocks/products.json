@@ -1,0 +1,98 @@
+[
+  {
+    "id": "bol-croissant-01",
+    "name": "Croissant de Mantequilla",
+    "description": "Croissant horneado del día",
+    "price": 1.80,
+    "categoryId": "cat-bolleria",
+    "displayOrder": 1,
+    "inVitrineQty": 5,
+    "onDemandQty": 12,
+    "minOnDemandQty": 4,
+    "requiresAdvanceNotice": false,
+    "modifiers": [
+      {
+        "id": "mod-relleno-1",
+        "title": "Relleno",
+        "required": false,
+        "minSelections": 0,
+        "maxSelections": 1,
+        "options": [
+          { "id": "opt-choco", "name": "Chocolate", "priceDelta": 0.50, "isAvailable": true },
+          { "id": "opt-mixto", "name": "Jamón y Queso", "priceDelta": 0.80, "isAvailable": true }
+        ]
+      }
+    ],
+    "isActive": true,
+    "createdAt": "2026-08-01T10:00:00Z",
+    "updatedAt": "2026-08-01T10:00:00Z"
+  },
+  {
+    "id": "des-pana-01",
+    "name": "Desayuno Pana",
+    "description": "El auténtico desayuno venezolano",
+    "price": 5.50,
+    "categoryId": "cat-desayunos",
+    "displayOrder": 2,
+    "inVitrineQty": 0,
+    "onDemandQty": 20,
+    "minOnDemandQty": 1,
+    "requiresAdvanceNotice": false,
+    "modifiers": [
+      {
+        "id": "mod-base",
+        "title": "Elige tu base",
+        "required": true,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "options": [
+          { "id": "opt-arepa", "name": "Arepa de Queso", "priceDelta": 0.00, "isAvailable": true },
+          { "id": "opt-empanada", "name": "Empanada de Carne", "priceDelta": 0.00, "isAvailable": true }
+        ]
+      },
+      {
+        "id": "mod-bebida",
+        "title": "Elige tu bebida",
+        "required": true,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "options": [
+          { "id": "opt-cafe", "name": "Café con leche", "priceDelta": 0.00, "isAvailable": true },
+          { "id": "opt-zumo", "name": "Zumo de naranja", "priceDelta": 0.00, "isAvailable": true }
+        ]
+      }
+    ],
+    "isActive": true,
+    "createdAt": "2026-08-01T10:15:00Z",
+    "updatedAt": "2026-08-01T10:15:00Z"
+  },
+  {
+    "id": "cum-tarta-01",
+    "name": "Tarta de Cumpleaños Personalizada",
+    "description": "Tarta para 8-10 personas. Debes pedirla con 48h de antelación.",
+    "price": 30.00,
+    "categoryId": "cat-confiteria",
+    "displayOrder": 1,
+    "inVitrineQty": 0,
+    "onDemandQty": 5,
+    "minOnDemandQty": 1,
+    "requiresAdvanceNotice": true,
+    "minAdvanceHours": 48,
+    "modifiers": [
+      {
+        "id": "mod-bizcocho",
+        "title": "Sabor del Bizcocho",
+        "required": true,
+        "minSelections": 1,
+        "maxSelections": 1,
+        "options": [
+          { "id": "opt-vainilla", "name": "Vainilla", "priceDelta": 0.00, "isAvailable": true },
+          { "id": "opt-chocolate", "name": "Chocolate", "priceDelta": 0.00, "isAvailable": true }
+        ]
+      }
+    ],
+    "isActive": true,
+    "createdAt": "2026-08-01T11:00:00Z",
+    "updatedAt": "2026-08-01T11:00:00Z"
+  }
+]

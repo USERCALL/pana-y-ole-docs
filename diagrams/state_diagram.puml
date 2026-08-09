@@ -1,0 +1,25 @@
+@startuml
+[*] --> PENDING : Cliente crea pedido
+
+PENDING --> PAID : Pago confirmado (Stripe/Admin)
+
+PAID --> IN_PREPARATION : Cocina acepta ticket (KDS)
+
+IN_PREPARATION --> READY : Cocina finaliza preparación
+
+state READY {
+  [*] --> WaitingPickup : Pickup
+  [*] --> WaitingDriver : Delivery
+}
+
+READY --> ON_THE_WAY : Delivery (Repartidor toma pedido)
+READY --> DELIVERED : Pickup (Cliente retira en mostrador)
+
+ON_THE_WAY --> DELIVERED : Repartidor entrega al cliente en domicilio
+
+DELIVERED --> [*]
+
+PENDING --> CANCELLED : Admin/Soporte cancela
+PAID --> CANCELLED : Admin/Soporte cancela
+CANCELLED --> [*]
+@enduml

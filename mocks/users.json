@@ -1,0 +1,43 @@
+[
+  {
+    "uid": "usr_987",
+    "displayName": "Juan Pérez",
+    "phone": "+34600123456",
+    "email": "juan@example.com",
+    "roles": ["CUSTOMER"],
+    "savedAddresses": [
+      {
+        "id": "addr_1",
+        "label": "Casa",
+        "address": "Calle San Miguel 1, El Viso del Alcor",
+        "lat": 37.387,
+        "lng": -5.718,
+        "doorOrFloor": "Bajo A"
+      }
+    ],
+    "isActive": true,
+    "createdAt": "2026-05-12T09:00:00Z",
+    "lastLoginAt": "2026-08-08T14:10:00Z"
+  },
+  {
+    "uid": "usr_admin01",
+    "displayName": "Admin Pana",
+    "phone": "+34600000000",
+    "email": "admin@panayole.com",
+    "roles": ["ADMIN", "SUPPORT", "KITCHEN"],
+    "savedAddresses": [],
+    "isActive": true,
+    "createdAt": "2026-01-01T08:00:00Z",
+    "lastLoginAt": "2026-08-09T08:00:00Z"
+  },
+  {
+    "uid": "usr_driver01",
+    "displayName": "Repartidor 1",
+    "phone": "+34611111111",
+    "roles": ["DRIVER"],
+    "savedAddresses": [],
+    "isActive": true,
+    "createdAt": "2026-06-01T10:00:00Z",
+    "lastLoginAt": "2026-08-09T12:00:00Z"
+  }
+]

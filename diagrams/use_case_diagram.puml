@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+actor Cliente
+actor "Personal de Cocina" as Cocina
+actor Repartidor
+actor "Soporte/Admin" as Admin
+
+package "Pana y Olé - Plataforma" {
+  usecase "Navegar Catálogo" as UC1
+  usecase "Realizar Pedido" as UC2
+  usecase "Pagar (Stripe/Efectivo)" as UC3
+  usecase "Seguimiento en Vivo" as UC4
+  
+  usecase "Ver Tickets Activos (KDS)" as UC5
+  usecase "Avanzar a Preparación" as UC6
+  usecase "Avanzar a Listo" as UC7
+  usecase "Gestionar Inventario Híbrido" as UC8
+  
+  usecase "Ver Rutas Asignadas" as UC9
+  usecase "Confirmar Entrega" as UC10
+  
+  usecase "Gestionar Menú y Costos" as UC11
+  usecase "Soporte y Cancelaciones" as UC12
+}
+
+Cliente --> UC1
+Cliente --> UC2
+Cliente --> UC3
+Cliente --> UC4
+
+Cocina --> UC5
+Cocina --> UC6
+Cocina --> UC7
+Cocina --> UC8
+
+Repartidor --> UC9
+Repartidor --> UC10
+
+Admin --> UC11
+Admin --> UC12
+Admin --> UC8
+@enduml

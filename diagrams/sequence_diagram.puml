@@ -1,0 +1,24 @@
+@startuml
+actor Cliente
+participant "PWA (Angular)" as Frontend
+participant "Stripe API" as Stripe
+participant "API (NestJS)" as Backend
+participant "Firestore (DB)" as DB
+participant "KDS (Cocina)" as Cocina
+
+Cliente -> Frontend : Agrega productos y Checkout
+Frontend -> Backend : POST /orders/checkout
+Backend -> DB : Valida inventario (Vitrina/OnDemand)
+Backend -> Stripe : Crea PaymentIntent
+Stripe --> Backend : Retorna client_secret
+Backend --> Frontend : Retorna ID Pedido y client_secret
+Frontend -> Stripe : Cliente paga con Tarjeta
+Stripe --> Frontend : Pago Exitoso
+Stripe -> Backend : Webhook: payment_intent.succeeded
+Backend -> DB : Actualiza pedido a PAID y resta stock
+DB --> Cocina : Actualización en Real-time (Nuevo Ticket)
+Cocina -> Backend : PATCH /orders/{id}/status (IN_PREPARATION)
+Backend -> DB : Actualiza estado
+DB --> Frontend : Notifica actualización (SSE/Push)
+Cliente -> Frontend : Ve que su pedido se está preparando
+@enduml

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "ORD-12345",
+    "userId": "usr_987",
+    "orderType": "DELIVERY",
+    "scheduledAt": null,
+    "status": "CONFIRMED",
+    "etaMinutes": 35,
+    "hasOnDemandItems": true,
+    "payment": {
+      "provider": "CASH",
+      "status": "PENDING"
+    },
+    "items": [
+      {
+        "productId": "emp-carne-01",
+        "name": "Empanada de Carne Mechada",
+        "unitPrice": 3.50,
+        "quantity": 3,
+        "totalPrice": 10.50,
+        "consumedFrom": "ON_DEMAND",
+        "selectedModifiers": []
+      },
+      {
+        "productId": "bol-croissant-01",
+        "name": "Croissant de Mantequilla",
+        "unitPrice": 1.80,
+        "quantity": 1,
+        "totalPrice": 2.30,
+        "consumedFrom": "VITRINE",
+        "selectedModifiers": [
+          {
+            "modifierId": "mod-relleno-1",
+            "optionId": "opt-choco",
+            "optionName": "Chocolate",
+            "priceDelta": 0.50
+          }
+        ]
+      }
+    ],
+    "deliveryAddress": {
+      "id": "addr_1",
+      "label": "Casa",
+      "address": "Calle San Miguel 1, El Viso del Alcor",
+      "lat": 37.387,
+      "lng": -5.718
+    },
+    "subtotal": 12.80,
+    "deliveryFee": 2.50,
+    "tipAmount": 0,
+    "totalAmount": 15.30,
+    "customerNotes": "Llamar al móvil al llegar.",
+    "createdAt": "2026-08-08T14:15:00Z",
+    "updatedAt": "2026-08-08T14:15:10Z"
+  },
+  {
+    "id": "ORD-67890",
+    "userId": "usr_123",
+    "orderType": "PICKUP",
+    "scheduledAt": "2026-08-10T18:00:00Z",
+    "status": "PENDING",
+    "etaMinutes": 0,
+    "hasOnDemandItems": true,
+    "payment": {
+      "provider": "BIZUM",
+      "status": "PENDING"
+    },
+    "items": [
+      {
+        "productId": "cum-tarta-01",
+        "name": "Tarta de Cumpleaños Personalizada",
+        "unitPrice": 30.00,
+        "quantity": 1,
+        "totalPrice": 30.00,
+        "consumedFrom": "ON_DEMAND",
+        "selectedModifiers": [
+          {
+            "modifierId": "mod-bizcocho",
+            "optionId": "opt-chocolate",
+            "optionName": "Chocolate",
+            "priceDelta": 0.00
+          }
+        ]
+      }
+    ],
+    "subtotal": 30.00,
+    "deliveryFee": 0,
+    "tipAmount": 0,
+    "totalAmount": 30.00,
+    "customerNotes": "Es para el cumpleaños de Ana",
+    "createdAt": "2026-08-08T15:00:00Z",
+    "updatedAt": "2026-08-08T15:00:00Z"
+  }
+]

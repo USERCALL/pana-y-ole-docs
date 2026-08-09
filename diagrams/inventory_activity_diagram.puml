@@ -1,0 +1,29 @@
+@startuml
+start
+:Cliente agrega Producto X (ej: 5 unid);
+:Consultar Inventario en Firestore (Vitrina y Congelador);
+
+if (inVitrineQty >= 5?) then (Sí)
+  :Consumir 5 de Vitrina;
+  :Cero Penalización de Tiempo;
+else (No)
+  :Consumir todo de Vitrina;
+  :Faltan N unidades para completar;
+  
+  if (onDemandQty >= N?) then (Sí)
+    if (N >= minOnDemandQty?) then (Sí)
+      :Aprobar venta mixta (Vitrina + Preparación al momento);
+      :Aplicar penalización de tiempo (+10 min al ETA base);
+    else (No, lote no alcanzado)
+      :Avisar al cliente: "Debe pedir al menos X unidades 
+      adicionales para encender equipo";
+      stop
+    endif
+  else (No hay suficiente en congelador)
+    :Avisar al cliente: "Stock insuficiente";
+    stop
+  endif
+endif
+:Producto agregado al Carrito;
+stop
+@enduml
